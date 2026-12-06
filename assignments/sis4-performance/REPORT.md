@@ -37,3 +37,7 @@ At 120 users, 114.3 req/s was the estimated demand if latency had stayed at 50 m
 ## Conclusion
 
 The knee is near 65 concurrent users and the saturated throughput is about 60 req/s. The p95 target was already missed at 50 users. In a real system, I would measure time spent waiting for a request slot separately from time spent holding it, then repeat the test in smaller steps between 50 and 70 users to locate the latency limit and the saturation point more precisely.
+
+## AI appendix
+The core idea, target modifications, test execution, and results are entirely my own, with AI used solely for assistance in breaking down the task, checking prerequisites, understanding Locust, Little's Law, and main metrics (throughput, percentiles, and the saturation knee), and structuring the report more formally. To avoid risks such as AI misreading or averaging percentile data, local resource contention, or unauthorized testing outside 127.0.0.1, I ran tests headlessly, verified every metric manually from the raw CSV output, improved the workflow by modeling capacity before running tests, and edited the AI's structured text for accuracy and conciseness
+. A representative prompt used was: "Help me break down this Locust load test on a local semaphore-limited server, explain the main metrics and saturation knee without calculating percentiles, and organize my notes into a formal report while keeping my numbers unchanged."
