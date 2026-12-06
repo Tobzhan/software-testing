@@ -5,7 +5,28 @@ Run it:
     locust -f locustfile.py --host http://127.0.0.1:8000
 Then open http://localhost:8089
 """
-from locust import HttpUser, between, task
+import logging
+
+import gevent
+from locust import HttpUser, between, events, task
+
+
+WARMUP_SECONDS = 12
+logger = logging.getLogger(__name__)
+
+
+@events.init.add_listener
+def configure_warmup(environment, **_kwargs):
+    if not environment.parsed_options.headless:
+        return
+
+    def begin_measurement():
+        environment.stats.reset_all()
+        logger.info("Warm-up complete. Measurement started.")
+
+    @environment.events.spawning_complete.add_listener
+    def schedule_measurement(user_count, **_kwargs):
+        gevent.spawn_later(WARMUP_SECONDS, begin_measurement)
 
 
 class PracticeUser(HttpUser):

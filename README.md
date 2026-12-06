@@ -48,3 +48,7 @@ Use `CI=true npx playwright test` to exercise the CI settings. To inspect a fail
 
 ### LLM usage for SIS 2
 Used model chatgpt 6.2 sol. Main purpose understand what is happening in repository and identify structure. Check if tests are still relevant and passing since last time. Create a plan for implementing ci pipeline for running playwright tests in github actions runner. The pipeline implemented without assisting. Helped to identify bugs and irrelevances in code. 
+
+## SIS 4 performance test
+
+The [Locust assignment](assignments/sis4-performance/README.md) includes the local target, run instructions, forecast, report and raw measurements.

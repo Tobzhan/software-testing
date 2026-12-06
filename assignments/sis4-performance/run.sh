@@ -23,8 +23,8 @@ fi
 
 for users in 20 50 65 90 120; do
     python -m locust -f locustfile.py --host http://127.0.0.1:8000 \
-        --headless --users "$users" --spawn-rate 30 --run-time 66s \
-        --reset-stats --only-summary --exit-code-on-error 0 \
+        --headless --users "$users" --spawn-rate 30 --run-time 77s \
+        --only-summary --exit-code-on-error 0 \
         --csv "$output_dir/users-${users}" > "$output_dir/users-${users}.log" 2>&1 || {
         cat "$output_dir/users-${users}.log" >&2
         exit 1
